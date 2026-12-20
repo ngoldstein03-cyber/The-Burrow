@@ -1,0 +1,77 @@
+[
+  {
+    "id": "block-snake",
+    "title": "Block Snake",
+    "category": "Arcade",
+    "controls": "Arrow keys or WASD",
+    "description": "Guide the snake around the board, collect apples and bonus cubes, and beat your local high score without hitting a wall or your own tail.",
+    "thumbnail": "/images/block-snake.jpg",
+    "iframe": "<iframe src=\"/games/snake.html\" title=\"Block Snake\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "merge-2048",
+    "title": "Merge 2048",
+    "category": "Puzzle",
+    "controls": "Arrow keys, WASD, or swipe",
+    "description": "Slide numbered ceramic tiles across a 4×4 tray to combine matching values and reach the 2048 tile. Includes one-step undo and saved best score.",
+    "thumbnail": "/images/merge-2048.jpg",
+    "iframe": "<iframe src=\"/games/2048.html\" title=\"Merge 2048\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "brick-breaker",
+    "title": "Brick Breaker",
+    "category": "Arcade",
+    "controls": "Mouse, touch, or Arrow keys",
+    "description": "Keep the ball in play with your paddle to clear layered brick walls across escalating levels. Watch for wide-paddle and extra-life drops.",
+    "thumbnail": "/images/brick-breaker.jpg",
+    "iframe": "<iframe src=\"/games/brick-breaker.html\" title=\"Brick Breaker\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "pipe-glide",
+    "title": "Pipe Glide",
+    "category": "Arcade",
+    "controls": "Space, click, or tap",
+    "description": "Time each gentle lift to thread the paper glider between stone arches. Simple one-button rhythm with clean physics and saved personal best.",
+    "thumbnail": "/images/pipe-glide.jpg",
+    "iframe": "<iframe src=\"/games/flappy-glide.html\" title=\"Pipe Glide\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "mine-grid",
+    "title": "Mine Grid",
+    "category": "Classic",
+    "controls": "Click to reveal, right-click to flag",
+    "description": "Classic mine-sweeping logic across three board sizes. Your first move is always safe, with flag mode support for trackpads and touch screens.",
+    "thumbnail": "/images/mine-grid.jpg",
+    "iframe": "<iframe src=\"/games/minesweeper.html\" title=\"Mine Grid\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "noughts-crosses",
+    "title": "Noughts & Crosses",
+    "category": "Classic",
+    "controls": "Click or tap any square",
+    "description": "Play three-in-a-row against a friend on the same screen or switch to a computer opponent with Easy and Unbeatable rules-based modes.",
+    "thumbnail": "",
+    "accent": "slate",
+    "iframe": "<iframe src=\"/games/tic-tac-toe.html\" title=\"Noughts and Crosses\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "card-match",
+    "title": "Card Match",
+    "category": "Puzzle",
+    "controls": "Click or tap cards to flip",
+    "description": "Flip geometric symbol cards to uncover matching pairs in as few moves as possible. Choose between 4×4 quick play and 6×4 challenge boards.",
+    "thumbnail": "",
+    "accent": "teal",
+    "iframe": "<iframe src=\"/games/memory-match.html\" title=\"Card Match\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "reflex-timer",
+    "title": "Reflex Timer",
+    "category": "Reaction",
+    "controls": "Click, tap, or press Space",
+    "description": "Measure your reaction speed in milliseconds across five rounds, or switch to Target Sprint to test fast pointer accuracy on the clock.",
+    "thumbnail": "",
+    "accent": "orange",
+    "iframe": "<iframe src=\"/games/reaction-test.html\" title=\"Reflex Timer\" loading=\"lazy\" allowfullscreen></iframe>"
+  }
+]

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipe Glide</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #d8e5ea;
+        color: #1c2430;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      .shell {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px;
+      }
+      .stage {
+        position: relative;
+        width: min(440px, 100%);
+        aspect-ratio: 3 / 4;
+        max-height: calc(100vh - 60px);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #b5c6ce;
+        background: #e9f1f4;
+      }
+      canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+      .score-top {
+        position: absolute;
+        top: 16px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 38px;
+        font-weight: 800;
+        color: #1f2937;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+        padding: 24px;
+        background: rgba(233, 241, 244, 0.78);
+      }
+      .overlay.hidden { display: none; }
+      .overlay h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+      .overlay p { margin: 0 0 6px; color: #475569; font-size: 14px; }
+      button {
+        border: none;
+        background: #d94f1a;
+        color: #fff;
+        border-radius: 6px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #bc4112; }
+      .hint { font-size: 12px; color: #4c6270; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="stage">
+        <canvas id="c" width="420" height="560"></canvas>
+        <div class="score-top" id="score">0</div>
+        <div class="overlay" id="overlay">
+          <h1 id="ovTitle">Pipe Glide</h1>
+          <p id="ovSub">Click, tap, or press Space to lift the glider through the stone arches.</p>
+          <button type="button" id="startBtn">Play</button>
+        </div>
+      </div>
+      <div class="hint" id="bestHint">Best: 0 · Space / Click / Tap to glide</div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('score');
+      const bestHint = document.getElementById('bestHint');
+      const overlay = document.getElementById('overlay');
+      const ovTitle = document.getElementById('ovTitle');
+      const ovSub = document.getElementById('ovSub');
+      const startBtn = document.getElementById('startBtn');
+
+      let best = Number(localStorage.getItem('deskplay_glide_best') || 0);
+      bestHint.textContent = `Best: ${best} · Space / Click / Tap to glide`;
+
+      const GRAVITY = 0.34;
+      const LIFT = -6.6;
+      const GAP = 148;
+      const PIPE_W = 58;
+      const SPEED = 2.6;
+
+      let state = 'menu'; // menu | playing | over
+      let bird = { x: 110, y: 240, vy: 0 };
+      let pipes = [];
+      let score = 0;
+      let frame = 0;
+      let clouds = [
+        { x: 60, y: 90, w: 96, s: 0.3 },
+        { x: 260, y: 150, w: 120, s: 0.22 },
+        { x: 340, y: 65, w: 78, s: 0.35 },
+      ];
+
+      function reset() {
+        bird = { x: 110, y: 250, vy: 0 };
+        pipes = [];
+        score = 0;
+        frame = 0;
+        scoreEl.textContent = '0';
+        state = 'playing';
+        overlay.classList.add('hidden');
+        spawnPipe();
+        bird.vy = LIFT * 0.7;
+      }
+
+      function spawnPipe() {
+        const minTop = 76;
+        const maxTop = canvas.height - GAP - 108;
+        const top = Math.floor(minTop + Math.random() * (maxTop - minTop));
+        pipes.push({ x: canvas.width + 20, top, passed: false });
+      }
+
+      function flap() {
+        if (state === 'menu' || state === 'over') {
+          reset();
+          return;
+        }
+        bird.vy = LIFT;
+      }
+
+      function endGame() {
+        state = 'over';
+        if (score > best) {
+          best = score;
+          localStorage.setItem('deskplay_glide_best', String(best));
+        }
+        bestHint.textContent = `Best: ${best} · Space / Click / Tap to glide`;
+        ovTitle.textContent = `Score: ${score}`;
+        ovSub.textContent = `Personal best: ${best}`;
+        startBtn.textContent = 'Play Again';
+        overlay.classList.remove('hidden');
+      }
+
+      function update() {
+        clouds.forEach((cl) => {
+          cl.x -= cl.s;
+          if (cl.x + cl.w < -20) cl.x = canvas.width + 30;
+        });
+
+        if (state === 'playing') {
+          frame++;
+          bird.vy += GRAVITY;
+          bird.y += bird.vy;
+
+          if (frame % 105 === 0) spawnPipe();
+
+          for (let i = pipes.length - 1; i >= 0; i--) {
+            const p = pipes[i];
+            p.x -= SPEED;
+
+            if (!p.passed && p.x + PIPE_W < bird.x) {
+              p.passed = true;
+              score++;
+              scoreEl.textContent = score;
+            }
+
+            const hitX = bird.x + 13 > p.x && bird.x - 13 < p.x + PIPE_W;
+            const hitY = bird.y - 9 < p.top || bird.y + 9 > p.top + GAP;
+            if (hitX && hitY) endGame();
+
+            if (p.x + PIPE_W < -10) pipes.splice(i, 1);
+          }
+
+          if (bird.y > canvas.height - 26 || bird.y < 10) {
+            endGame();
+          }
+        } else if (state === 'menu') {
+          bird.y = 250 + Math.sin(Date.now() * 0.004) * 10;
+        }
+
+        draw();
+        requestAnimationFrame(update);
+      }
+
+      function draw() {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#d5e6ed');
+        grad.addColorStop(1, '#f4efe6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Clouds
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        clouds.forEach((cl) => {
+          ctx.beginPath();
+          ctx.roundRect(cl.x, cl.y, cl.w, 22, 11);
+          ctx.fill();
+        });
+
+        // Stone pillars
+        pipes.forEach((p) => {
+          ctx.fillStyle = '#c5c7c4';
+          ctx.fillRect(p.x, 0, PIPE_W, p.top);
+          ctx.fillRect(p.x, p.top + GAP, PIPE_W, canvas.height - (p.top + GAP));
+
+          ctx.fillStyle = '#aeb2ae';
+          ctx.fillRect(p.x - 4, p.top - 14, PIPE_W + 8, 14);
+          ctx.fillRect(p.x - 4, p.top + GAP, PIPE_W + 8, 14);
+        });
+
+        // Ground strip
+        ctx.fillStyle = '#8b9491';
+        ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
+
+        // Paper plane glider
+        ctx.save();
+        ctx.translate(bird.x, bird.y);
+        ctx.rotate(Math.max(-0.45, Math.min(0.65, bird.vy * 0.06)));
+        ctx.fillStyle = '#d94f1a';
+        ctx.beginPath();
+        ctx.moveTo(19, 0);
+        ctx.lineTo(-14, -10);
+        ctx.lineTo(-8, 1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fdf4ee';
+        ctx.beginPath();
+        ctx.moveTo(19, 0);
+        ctx.lineTo(-8, 1);
+        ctx.lineTo(-12, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        flap();
+      });
+      startBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        reset();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w') {
+          e.preventDefault();
+          flap();
+        }
+      });
+
+      requestAnimationFrame(update);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Block Snake</title>
+    <style>
+      :root {
+        --bg: #11161f;
+        --panel: #19202d;
+        --line: #283244;
+        --ink: #f1f5f9;
+        --muted: #8f9bb0;
+        --accent: #f06530;
+        --snake: #2fbf82;
+        --snake-head: #5ee6a8;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      .shell {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 16px;
+      }
+      .hud {
+        width: min(460px, 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .scores {
+        display: flex;
+        gap: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-label { font-size: 11px; color: var(--muted); display: block; }
+      .stat-value { font-size: 20px; font-weight: 700; line-height: 1.1; }
+      .hud-actions { display: flex; gap: 8px; }
+      button {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { border-color: #46546d; }
+      .btn-accent { background: var(--accent); border-color: transparent; color: #fff; }
+      .btn-accent:hover { background: #d9521e; }
+      .board-wrap {
+        position: relative;
+        width: min(460px, calc(100vh - 140px), 100%);
+        aspect-ratio: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #0c1017;
+      }
+      canvas { display: block; width: 100%; height: 100%; }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 15, 22, 0.8);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        gap: 10px;
+      }
+      .overlay.hidden { display: none; }
+      .overlay h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+      .overlay p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+      .hint { font-size: 12px; color: var(--muted); }
+      .dpad { display: none; gap: 6px; margin-top: 4px; }
+      @media (pointer: coarse) { .dpad { display: grid; grid-template-columns: repeat(3, 44px); } }
+      .dpad button { padding: 10px 0; }
+      .dpad .blank { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="hud">
+        <div class="scores">
+          <div><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+          <div><span class="stat-label">Best</span><span class="stat-value" id="best">0</span></div>
+          <div><span class="stat-label">Speed</span><span class="stat-value" id="speed">1x</span></div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="soundBtn">Sound On</button>
+          <button type="button" id="pauseBtn">Pause</button>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="game" width="480" height="480"></canvas>
+        <div class="overlay" id="overlay">
+          <h1 id="ovTitle">Block Snake</h1>
+          <p id="ovSub">Use Arrow keys or WASD to steer. Eat apples to grow longer.</p>
+          <button type="button" class="btn-accent" id="startBtn">Start Game</button>
+        </div>
+      </div>
+
+      <div class="dpad" aria-label="Direction pad">
+        <span class="blank"></span>
+        <button type="button" data-dir="0,-1">▲</button>
+        <span class="blank"></span>
+        <button type="button" data-dir="-1,0">◀</button>
+        <button type="button" data-dir="0,1">▼</button>
+        <button type="button" data-dir="1,0">▶</button>
+      </div>
+      <div class="hint">Press Space to pause · Arrow keys or WASD to move</div>
+    </div>
+
+    <script>
+      const GRID = 20;
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const CELL = canvas.width / GRID;
+
+      const scoreEl = document.getElementById('score');
+      const bestEl = document.getElementById('best');
+      const speedEl = document.getElementById('speed');
+      const overlay = document.getElementById('overlay');
+      const ovTitle = document.getElementById('ovTitle');
+      const ovSub = document.getElementById('ovSub');
+      const startBtn = document.getElementById('startBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const soundBtn = document.getElementById('soundBtn');
+
+      let best = Number(localStorage.getItem('deskplay_snake_best') || 0);
+      bestEl.textContent = best;
+
+      let soundOn = true;
+      let audioCtx = null;
+      function beep(freq, dur = 0.08, type = 'sine') {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = type;
+          o.frequency.value = freq;
+          g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start();
+          o.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+
+      let snake = [];
+      let dir = { x: 1, y: 0 };
+      let nextDir = { x: 1, y: 0 };
+      let apple = { x: 12, y: 10 };
+      let bonus = null;
+      let bonusTimer = 0;
+      let score = 0;
+      let state = 'menu'; // menu | playing | paused | over
+      let tickTimer = null;
+      let tickMs = 130;
+
+      function randomEmpty() {
+        const occupied = new Set(snake.map((s) => `${s.x},${s.y}`));
+        if (apple) occupied.add(`${apple.x},${apple.y}`);
+        if (bonus) occupied.add(`${bonus.x},${bonus.y}`);
+        const free = [];
+        for (let x = 0; x < GRID; x++) {
+          for (let y = 0; y < GRID; y++) {
+            if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+          }
+        }
+        return free.length ? free[Math.floor(Math.random() * free.length)] : { x: 0, y: 0 };
+      }
+
+      function resetGame() {
+        snake = [
+          { x: 6, y: 10 },
+          { x: 5, y: 10 },
+          { x: 4, y: 10 },
+        ];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        score = 0;
+        tickMs = 130;
+        bonus = null;
+        bonusTimer = 0;
+        apple = randomEmpty();
+        scoreEl.textContent = '0';
+        speedEl.textContent = '1x';
+        state = 'playing';
+        overlay.classList.add('hidden');
+        pauseBtn.textContent = 'Pause';
+        scheduleTick();
+        draw();
+      }
+
+      function scheduleTick() {
+        clearTimeout(tickTimer);
+        if (state !== 'playing') return;
+        tickTimer = setTimeout(() => {
+          step();
+          scheduleTick();
+        }, tickMs);
+      }
+
+      function step() {
+        dir = { ...nextDir };
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+        if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) {
+          return endGame();
+        }
+        if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
+          return endGame();
+        }
+
+        snake.unshift(head);
+
+        if (head.x === apple.x && head.y === apple.y) {
+          score += 10;
+          beep(560, 0.08, 'triangle');
+          apple = randomEmpty();
+          if (!bonus && Math.random() < 0.25) {
+            bonus = randomEmpty();
+            bonusTimer = 42;
+          }
+          tickMs = Math.max(68, 130 - Math.floor(score / 40) * 8);
+          speedEl.textContent = `${(130 / tickMs).toFixed(1)}x`;
+        } else if (bonus && head.x === bonus.x && head.y === bonus.y) {
+          score += 30;
+          beep(780, 0.14, 'triangle');
+          bonus = null;
+          bonusTimer = 0;
+        } else {
+          snake.pop();
+        }
+
+        if (bonus) {
+          bonusTimer--;
+          if (bonusTimer <= 0) bonus = null;
+        }
+
+        scoreEl.textContent = score;
+        if (score > best) {
+          best = score;
+          bestEl.textContent = best;
+          localStorage.setItem('deskplay_snake_best', String(best));
+        }
+        draw();
+      }
+
+      function endGame() {
+        state = 'over';
+        clearTimeout(tickTimer);
+        beep(180, 0.24, 'sawtooth');
+        ovTitle.textContent = 'Game Over';
+        ovSub.textContent = `Score: ${score} · Best: ${best}`;
+        startBtn.textContent = 'Play Again';
+        overlay.classList.remove('hidden');
+        draw();
+      }
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused';
+          clearTimeout(tickTimer);
+          pauseBtn.textContent = 'Resume';
+          ovTitle.textContent = 'Paused';
+          ovSub.textContent = 'Press Space or Resume to keep playing.';
+          startBtn.textContent = 'Resume';
+          overlay.classList.remove('hidden');
+        } else if (state === 'paused') {
+          state = 'playing';
+          pauseBtn.textContent = 'Pause';
+          overlay.classList.add('hidden');
+          scheduleTick();
+        }
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fill();
+      }
+
+      function draw() {
+        ctx.fillStyle = '#0c1017';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Subtle grid
+        ctx.strokeStyle = '#141c28';
+        ctx.lineWidth = 1;
+        for (let i = 1; i < GRID; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * CELL, 0);
+          ctx.lineTo(i * CELL, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, i * CELL);
+          ctx.lineTo(canvas.width, i * CELL);
+          ctx.stroke();
+        }
+
+        // Apple
+        ctx.fillStyle = '#f06530';
+        roundRect(apple.x * CELL + 3, apple.y * CELL + 3, CELL - 6, CELL - 6, 6);
+
+        // Bonus gold cube
+        if (bonus) {
+          ctx.fillStyle = bonusTimer < 10 && bonusTimer % 2 === 0 ? '#9c7816' : '#f5b82e';
+          roundRect(bonus.x * CELL + 2, bonus.y * CELL + 2, CELL - 4, CELL - 4, 5);
+        }
+
+        // Snake
+        snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? '#5ee6a8' : '#2fbf82';
+          const pad = idx === 0 ? 1.5 : 2.5;
+          roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 5);
+        });
+      }
+
+      function setDirection(x, y) {
+        if (state !== 'playing') return;
+        if (x === -dir.x && y === -dir.y) return;
+        nextDir = { x, y };
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
+          e.preventDefault();
+        }
+        if (key === ' ') {
+          if (state === 'menu' || state === 'over') resetGame();
+          else togglePause();
+          return;
+        }
+        if (key === 'arrowup' || key === 'w') setDirection(0, -1);
+        else if (key === 'arrowdown' || key === 's') setDirection(0, 1);
+        else if (key === 'arrowleft' || key === 'a') setDirection(-1, 0);
+        else if (key === 'arrowright' || key === 'd') setDirection(1, 0);
+      });
+
+      document.querySelectorAll('.dpad button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [x, y] = btn.dataset.dir.split(',').map(Number);
+          setDirection(x, y);
+        });
+      });
+
+      startBtn.addEventListener('click', () => {
+        if (state === 'paused') togglePause();
+        else resetGame();
+      });
+
+      pauseBtn.addEventListener('click', togglePause);
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound On' : 'Muted';
+      });
+
+      // Touch swipe support
+      let sx = 0, sy = 0;
+      canvas.addEventListener('touchstart', (e) => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      canvas.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) setDirection(dx > 0 ? 1 : -1, 0);
+        else setDirection(0, dy > 0 ? 1 : -1);
+      }, { passive: true });
+
+      snake = [{ x: 6, y: 10 }, { x: 5, y: 10 }, { x: 4, y: 10 }];
+      draw();
+    </script>
+  </body>
+</html>

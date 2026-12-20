@@ -1,0 +1,6 @@
+{
+  "name": "DeskPlay",
+  "description": "A clean HTML, CSS, and JavaScript unblocked games portal powered by a JSON catalog of embedded iframe games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Match</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #102a2d;
+        color: #f1f5f4;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+        user-select: none;
+      }
+      .shell {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px;
+      }
+      .top {
+        width: min(520px, 100%);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .stats { display: flex; gap: 18px; font-size: 14px; color: #9fc2c0; font-variant-numeric: tabular-nums; }
+      .stats strong { color: #fff; font-size: 16px; }
+      .actions { display: flex; gap: 8px; }
+      select, button {
+        border: 1px solid #2b5d62;
+        background: #173c40;
+        color: #f1f5f4;
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-accent { background: #f06530; border-color: transparent; color: #fff; }
+      .grid {
+        width: min(520px, 100%);
+        display: grid;
+        gap: 10px;
+      }
+      .card {
+        aspect-ratio: 1;
+        border-radius: 10px;
+        border: 1px solid #30686e;
+        background: #1b464b;
+        color: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: clamp(24px, 4.5vw, 36px);
+        transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+      }
+      .card:hover:not(.open):not(.matched) { background: #22565c; transform: translateY(-2px); }
+      .card.open {
+        background: #f5f7f6;
+        border-color: #f5f7f6;
+        color: #102a2d;
+      }
+      .card.matched {
+        background: #d8ece9;
+        border-color: #7cc0b7;
+        color: #0e4a44;
+        cursor: default;
+      }
+      .status { font-size: 13px; color: #b7d3d1; min-height: 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="top">
+        <div class="stats">
+          <span>Moves <strong id="moves">0</strong></span>
+          <span>Pairs <strong id="pairs">0/8</strong></span>
+          <span>Time <strong id="time">0s</strong></span>
+        </div>
+        <div class="actions">
+          <select id="sizeSelect" aria-label="Grid size">
+            <option value="4x4">4×4 (8 pairs)</option>
+            <option value="6x4">6×4 (12 pairs)</option>
+          </select>
+          <button type="button" class="btn-accent" id="newBtn">Shuffle</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="status" id="status">Find every matching geometric pair in as few moves as possible.</div>
+    </div>
+
+    <script>
+      const SYMBOLS = ['◆', '●', '▲', '■', '★', '✚', '⬟', '◈', '◐', '✕', '⬣', '❖'];
+      const gridEl = document.getElementById('grid');
+      const movesEl = document.getElementById('moves');
+      const pairsEl = document.getElementById('pairs');
+      const timeEl = document.getElementById('time');
+      const sizeSelect = document.getElementById('sizeSelect');
+      const newBtn = document.getElementById('newBtn');
+      const statusEl = document.getElementById('status');
+
+      let deck = [];
+      let flipped = [];
+      let lock = false;
+      let moves = 0;
+      let matched = 0;
+      let totalPairs = 8;
+      let seconds = 0;
+      let timerId = null;
+      let started = false;
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function init() {
+        clearInterval(timerId);
+        started = false;
+        seconds = 0;
+        moves = 0;
+        matched = 0;
+        flipped = [];
+        lock = false;
+
+        const [cols, rows] = sizeSelect.value.split('x').map(Number);
+        totalPairs = (cols * rows) / 2;
+        const chosen = SYMBOLS.slice(0, totalPairs);
+        deck = shuffle([...chosen, ...chosen]).map((sym, idx) => ({
+          id: idx,
+          sym,
+          open: false,
+          matched: false,
+          el: null,
+        }));
+
+        gridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        gridEl.replaceChildren();
+        deck.forEach((card) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'card';
+          btn.setAttribute('aria-label', 'Hidden card');
+          btn.textContent = card.sym;
+          btn.addEventListener('click', () => flipCard(card));
+          card.el = btn;
+          gridEl.appendChild(btn);
+        });
+
+        movesEl.textContent = '0';
+        pairsEl.textContent = `0/${totalPairs}`;
+        timeEl.textContent = '0s';
+        statusEl.textContent = 'Find every matching geometric pair in as few moves as possible.';
+      }
+
+      function flipCard(card) {
+        if (lock || card.open || card.matched) return;
+        if (!started) {
+          started = true;
+          timerId = setInterval(() => {
+            seconds++;
+            timeEl.textContent = `${seconds}s`;
+          }, 1000);
+        }
+
+        card.open = true;
+        card.el.classList.add('open');
+        card.el.setAttribute('aria-label', card.sym);
+        flipped.push(card);
+
+        if (flipped.length === 2) {
+          moves++;
+          movesEl.textContent = moves;
+          const [a, b] = flipped;
+          if (a.sym === b.sym) {
+            a.matched = true;
+            b.matched = true;
+            a.el.classList.add('matched');
+            b.el.classList.add('matched');
+            flipped = [];
+            matched++;
+            pairsEl.textContent = `${matched}/${totalPairs}`;
+            if (matched === totalPairs) {
+              clearInterval(timerId);
+              statusEl.textContent = `Completed in ${moves} moves and ${seconds}s.`;
+            }
+          } else {
+            lock = true;
+            setTimeout(() => {
+              a.open = false;
+              b.open = false;
+              a.el.classList.remove('open');
+              b.el.classList.remove('open');
+              a.el.setAttribute('aria-label', 'Hidden card');
+              b.el.setAttribute('aria-label', 'Hidden card');
+              flipped = [];
+              lock = false;
+            }, 620);
+          }
+        }
+      }
+
+      sizeSelect.addEventListener('change', init);
+      newBtn.addEventListener('click', init);
+      init();
+    </script>
+  </body>
+</html>
