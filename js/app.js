@@ -1,5 +1,4 @@
-(() => {
-  'use strict';
+export function initDeskPlay() {
 
   const STORAGE_KEYS = {
     catalog: 'deskplay_custom_catalog_v1',
@@ -1066,19 +1065,28 @@
     bindEvents();
 
     try {
-      const response = await fetch('/games.json', { cache: 'no-store' });
+      const response = await fetch('games.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const loaded = await response.json();
       state.defaultGames = sanitizeGamesArray(loaded);
     } catch {
       state.defaultGames = [];
-      els.catalogSummary.textContent = 'Could not load /games.json. Add a game or import a JSON file.';
+      els.catalogSummary.textContent = 'Could not load games.json. Add a game or import a JSON file.';
     }
 
     const customSaved = readJsonStorage(STORAGE_KEYS.catalog, null);
     state.games =
       Array.isArray(customSaved) && customSaved.length > 0
-        ? sanitizeGamesArray(customSaved)
+        ? sanitizeGamesArray(customSaved).map((game) => {
+            const fixedSrc = game.src.replace(/^\/(games\/)/, '$1');
+            const fixedThumb = game.thumbnail.replace(/^\/(images\/)/, '$1');
+            return {
+              ...game,
+              src: fixedSrc,
+              thumbnail: fixedThumb,
+              iframe: fixedSrc !== game.src ? buildIframeTag(fixedSrc, game.title) : game.iframe,
+            };
+          })
         : [...state.defaultGames];
 
     if (state.games[0]) {
@@ -1103,4 +1111,4 @@
   }
 
   init();
-})();
+}

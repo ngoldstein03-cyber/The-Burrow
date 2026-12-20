@@ -1,42 +1,44 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const STATIC_ENTRIES = ['css', 'js', 'games', 'images', 'games.json', '.nojekyll'];
 
 export default defineConfig(() => {
   return {
+    base: './',
+    build: {
+      rollupOptions: {
+        input: path.resolve(__dirname, 'index.html'),
+      },
+    },
     plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." still resolve in production builds. Do not remove.
+      // Copies static HTML/CSS/JS/JSON game site files into dist/
+      // so production builds match the root layout with zero 404s.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-static-site-assets',
         apply: 'build',
         closeBundle(error) {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          for (const entry of STATIC_ENTRIES) {
+            const srcPath = path.resolve(__dirname, entry);
+            const destPath = path.resolve(distDir, entry);
+            if (fs.existsSync(srcPath)) {
+              fs.cpSync(srcPath, destPath, {recursive: true, force: true});
+            }
           }
         },
       },
     ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
-    optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
-    },
     resolve: {
-      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
