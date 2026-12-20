@@ -70,5 +70,86 @@
     "description": "Launch the penguin farther each run, earn cash from distance and obstacles, and upgrade your sled, glider, and boosts.",
     "thumbnail": "",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/learn-to-fly-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "papas-wingeria",
+    "title": "Papa's Wingeria",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Fry wings, toss them in signature sauces, plate them neatly with dips and sides, and keep every customer happy.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-wingeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "fancy-pants-2",
+    "title": "Fancy Pants 2",
+    "category": "Arcade",
+    "controls": "Arrow keys and S to jump",
+    "description": "Fast-paced hand-drawn platformer where you run, slide, wall-jump, and collect squiggles across stylized worlds.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/fancy-pants-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "escaping-the-prison",
+    "title": "Escaping the Prison",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Choose your gadgets and split-second decisions to help Henry Stickmin break out and unlock every ending.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/escaping-the-prison/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "ovo",
+    "title": "OvO",
+    "category": "Arcade",
+    "controls": "Arrow keys or WASD",
+    "description": "Fast minimalist parkour platformer built around slides, dives, and wall jumps to reach each level's flag.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://unblocked-games.s3.amazonaws.com/games/2023/ovo/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "fleeing-the-complex",
+    "title": "Fleeing the Complex",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Team up with Ellie and pick from branching gadgets and quick choices to escape The Wall.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/fleeing-the-complex/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "papas-pizzeria",
+    "title": "Papa's Pizzeria",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Take orders, arrange toppings, bake pizzas to the exact timer, slice accurately, and serve each customer.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-pizzeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "cactus-mccoy-2",
+    "title": "Cactus McCoy 2",
+    "category": "Arcade",
+    "controls": "Arrow keys, A to jump, S to attack",
+    "description": "Side-scrolling action brawler where you battle bandits, swap weapons, and hunt treasure across the ruins of Calavera.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/cactus-mccoy-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "swordfight",
+    "title": "Swordfight",
+    "category": "Arcade",
+    "controls": "Keyboard or mouse",
+    "description": "Head-to-head sword dueling action game where timing your strikes and blocks decides the match.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Swordfight/index.html\" title=\"Swordfight game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "portal-flash",
+    "title": "Portal Flash",
+    "category": "Puzzle",
+    "controls": "WASD or Arrows, Mouse to shoot portals",
+    "description": "2D Flash adaptation of Portal where you fire linked portals to solve physics-based test chambers.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Portal%20Flash/index.html\" title=\"Portal Flash game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
   }
 ]
