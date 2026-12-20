@@ -151,5 +151,50 @@
     "description": "2D Flash adaptation of Portal where you fire linked portals to solve physics-based test chambers.",
     "thumbnail": "",
     "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Portal%20Flash/index.html\" title=\"Portal Flash game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "bad-time-simulator",
+    "title": "Bad Time Simulator",
+    "category": "Reaction",
+    "controls": "Arrow keys, Z to confirm, X to cancel",
+    "description": "Precision bullet-hell boss battle simulator built around fast dodging, timing, and pattern memory.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Time%20Simulator/index.html\" title=\"Bad Time Simulator game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "happy-wheels",
+    "title": "Happy Wheels",
+    "category": "Arcade",
+    "controls": "Arrow keys, Space, Shift, Ctrl",
+    "description": "Ragdoll physics obstacle course game where you navigate hazard-filled user-made levels to reach the finish line.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Happy%20Wheels/index.html\" title=\"Happy Wheels game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "deltarune",
+    "title": "Deltarune",
+    "category": "Classic",
+    "controls": "Arrow keys, Z to confirm, X to cancel",
+    "description": "Story-driven RPG adventure featuring turn-based battles, bullet-dodging defense phases, and party exploration.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Deltarune/index.html\" title=\"Deltarune game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "pokemon-emerald",
+    "title": "Pokemon Emerald",
+    "category": "Classic",
+    "controls": "Arrow keys, Z/X or Enter",
+    "description": "Classic handheld RPG adventure across the Hoenn region where you catch, train, and battle your team.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Pokemon%20Emerald/index.html\" title=\"Pokemon Emerald game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+  },
+  {
+    "id": "bad-piggies",
+    "title": "Bad Piggies",
+    "category": "Puzzle",
+    "controls": "Mouse and keyboard",
+    "description": "Build quirky contraptions from wheels, fans, and rockets to steer the piggies across each level to the finish.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Piggies/index.html\" title=\"Bad Piggies game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
   }
 ]
