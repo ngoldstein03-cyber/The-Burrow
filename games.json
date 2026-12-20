@@ -25,5 +25,32 @@
     "description": "Monitor the security cameras, conserve power, and manage the office doors to survive the night shift.",
     "thumbnail": "",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys/fnaf/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "five-nights-at-freddys-2",
+    "title": "Five Nights at Freddy's 2",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Keep the music box wound, check the hallway and vents, and use your mask and flashlight to survive each night.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys-2/fnaf-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "chess",
+    "title": "Chess",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Classic strategy board game where you plan moves, control the center, and work toward checkmate.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/unity3/chess/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "riddle-school-transfer",
+    "title": "Riddle School Transfer",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Continue the point-and-click puzzle adventure in the Riddle School series with new rooms and clues to escape.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school-transfer/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
   }
 ]
