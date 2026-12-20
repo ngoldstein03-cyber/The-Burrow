@@ -57,14 +57,14 @@
               Every game in this collection loads inside a clean iframe straight from games.json—no sign-in, no clutter, and easy to add your own links.
             </p>
             <div class="hero-meta" id="heroMeta">
-              <span>8 built-in games</span>
+              <span>2 games</span>
               <span aria-hidden="true">·</span>
               <span>JSON iframe catalog</span>
               <span aria-hidden="true">·</span>
               <span>Keyboard &amp; touch</span>
             </div>
             <div class="hero-actions">
-              <button type="button" class="btn-primary" id="heroPlayBtn">Play Block Snake</button>
+              <button type="button" class="btn-primary" id="heroPlayBtn">Play Riddle School</button>
               <button type="button" class="btn-secondary" id="heroManageBtn">View games.json</button>
             </div>
           </div>
@@ -242,7 +242,7 @@
           <aside class="json-guide">
             <h2>Entry format</h2>
             <p>
-              Paste a full <code>&lt;iframe src="..."&gt;&lt;/iframe&gt;</code> tag or a direct URL into the <code>iframe</code> field. Relative paths like <code>games/snake.html</code> and <code>https://</code> links are accepted.
+              Paste a full <code>&lt;iframe src="..."&gt;&lt;/iframe&gt;</code> tag or a direct URL into the <code>iframe</code> field. Relative paths and <code>https://</code> links are accepted.
             </p>
             <pre class="guide-code"><code>{
   "id": "my-game",
@@ -251,7 +251,7 @@
   "controls": "Arrow keys",
   "description": "Short summary.",
   "thumbnail": "",
-  "iframe": "&lt;iframe src=\"games/snake.html\" title=\"My Game\" allowfullscreen&gt;&lt;/iframe&gt;"
+  "iframe": "&lt;iframe src=\"https://example.com/game/\" title=\"My Game\" allowfullscreen&gt;&lt;/iframe&gt;"
 }</code></pre>
             <p class="guide-note">
               Changes made here save in your browser immediately. To update the default catalog on disk, download <code>games.json</code> and replace the file in your site folder.

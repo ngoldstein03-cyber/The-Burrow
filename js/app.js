@@ -288,99 +288,21 @@ export function initTheBurrow() {
       return el;
     };
 
-    if (game.id === 'noughts-crosses') {
-      addEl('rect', { width: 400, height: 300, fill: '#1e2430' });
-      addEl('line', { x1: 158, y1: 54, x2: 158, y2: 246, stroke: '#455066', 'stroke-width': 6, 'stroke-linecap': 'round' });
-      addEl('line', { x1: 242, y1: 54, x2: 242, y2: 246, stroke: '#455066', 'stroke-width': 6, 'stroke-linecap': 'round' });
-      addEl('line', { x1: 94, y1: 118, x2: 306, y2: 118, stroke: '#455066', 'stroke-width': 6, 'stroke-linecap': 'round' });
-      addEl('line', { x1: 94, y1: 182, x2: 306, y2: 182, stroke: '#455066', 'stroke-width': 6, 'stroke-linecap': 'round' });
-      // X marks in warm orange
-      const drawX = (cx, cy, r) => {
-        addEl('line', { x1: cx - r, y1: cy - r, x2: cx + r, y2: cy + r, stroke: '#f06530', 'stroke-width': 8, 'stroke-linecap': 'round' });
-        addEl('line', { x1: cx + r, y1: cy - r, x2: cx - r, y2: cy + r, stroke: '#f06530', 'stroke-width': 8, 'stroke-linecap': 'round' });
-      };
-      drawX(126, 86, 17);
-      drawX(200, 150, 17);
-      drawX(274, 214, 17);
-      // O marks in ivory
-      addEl('circle', { cx: 200, cy: 86, r: 18, fill: 'none', stroke: '#eef2f6', 'stroke-width': 7 });
-      addEl('circle', { cx: 126, cy: 214, r: 18, fill: 'none', stroke: '#eef2f6', 'stroke-width': 7 });
-    } else if (game.id === 'card-match') {
-      addEl('rect', { width: 400, height: 300, fill: '#143336' });
-      const cards = [
-        { x: 92, y: 70, rot: -8, fill: '#eef4f3', symbol: 'circle' },
-        { x: 168, y: 58, rot: 2, fill: '#225257', symbol: 'back' },
-        { x: 244, y: 76, rot: 9, fill: '#f06530', symbol: 'diamond' },
-      ];
-      cards.forEach((c) => {
-        const g = document.createElementNS(svgNS, 'g');
-        g.setAttribute('transform', `rotate(${c.rot} ${c.x + 36} ${c.y + 52})`);
-        const r = document.createElementNS(svgNS, 'rect');
-        r.setAttribute('x', c.x);
-        r.setAttribute('y', c.y);
-        r.setAttribute('width', '78');
-        r.setAttribute('height', '112');
-        r.setAttribute('rx', '10');
-        r.setAttribute('fill', c.fill);
-        r.setAttribute('stroke', c.symbol === 'back' ? '#3f7c82' : 'rgba(0,0,0,0.08)');
-        r.setAttribute('stroke-width', '2');
-        g.appendChild(r);
-        if (c.symbol === 'circle') {
-          const cir = document.createElementNS(svgNS, 'circle');
-          cir.setAttribute('cx', c.x + 39);
-          cir.setAttribute('cy', c.y + 56);
-          cir.setAttribute('r', '18');
-          cir.setAttribute('fill', '#143336');
-          g.appendChild(cir);
-        } else if (c.symbol === 'diamond') {
-          const p = document.createElementNS(svgNS, 'polygon');
-          const cx = c.x + 39;
-          const cy = c.y + 56;
-          p.setAttribute('points', `${cx},${cy - 20} ${cx + 18},${cy} ${cx},${cy + 20} ${cx - 18},${cy}`);
-          p.setAttribute('fill', '#ffffff');
-          g.appendChild(p);
-        } else {
-          const inner = document.createElementNS(svgNS, 'rect');
-          inner.setAttribute('x', c.x + 12);
-          inner.setAttribute('y', c.y + 12);
-          inner.setAttribute('width', '54');
-          inner.setAttribute('height', '88');
-          inner.setAttribute('rx', '5');
-          inner.setAttribute('fill', 'none');
-          inner.setAttribute('stroke', '#4d9299');
-          inner.setAttribute('stroke-width', '2');
-          g.appendChild(inner);
-        }
-        svg.appendChild(g);
-      });
-      addEl('rect', { x: 118, y: 198, width: 164, height: 14, rx: 7, fill: 'rgba(255,255,255,0.14)' });
-      addEl('rect', { x: 118, y: 198, width: 92, height: 14, rx: 7, fill: '#f06530' });
-    } else if (game.id === 'reflex-timer') {
-      addEl('rect', { width: 400, height: 300, fill: '#d94f1a' });
-      addEl('circle', { cx: 200, cy: 150, r: 96, fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 2 });
-      addEl('circle', { cx: 200, cy: 150, r: 66, fill: 'none', stroke: 'rgba(255,255,255,0.34)', 'stroke-width': 2 });
-      addEl('circle', { cx: 200, cy: 150, r: 36, fill: '#ffffff' });
-      addEl('line', { x1: 200, y1: 150, x2: 200, y2: 124, stroke: '#14171f', 'stroke-width': 4, 'stroke-linecap': 'round' });
-      addEl('line', { x1: 200, y1: 150, x2: 218, y2: 160, stroke: '#d94f1a', 'stroke-width': 4, 'stroke-linecap': 'round' });
-      addEl('circle', { cx: 200, cy: 150, r: 5, fill: '#14171f' });
-      addEl('circle', { cx: 266, cy: 96, r: 8, fill: '#fff5ee' });
-    } else {
-      const palettes = ['#1d2432', '#173836', '#33241f', '#242938'];
-      const hash = game.title.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-      const bg = palettes[hash % palettes.length];
-      addEl('rect', { width: 400, height: 300, fill: bg });
-      addEl('rect', { x: 136, y: 86, width: 128, height: 128, rx: 18, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.18)', 'stroke-width': 2 });
-      const text = addEl('text', {
-        x: 200,
-        y: 168,
-        'text-anchor': 'middle',
-        fill: '#f4f6f9',
-        'font-family': 'Bricolage Grotesque, sans-serif',
-        'font-size': '56',
-        'font-weight': '700',
-      });
-      text.textContent = game.title.slice(0, 2).toUpperCase();
-    }
+    const palettes = ['#1d2432', '#173836', '#33241f', '#242938'];
+    const hash = game.title.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const bg = palettes[hash % palettes.length];
+    addEl('rect', { width: 400, height: 300, fill: bg });
+    addEl('rect', { x: 136, y: 86, width: 128, height: 128, rx: 18, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.18)', 'stroke-width': 2 });
+    const text = addEl('text', {
+      x: 200,
+      y: 168,
+      'text-anchor': 'middle',
+      fill: '#f4f6f9',
+      'font-family': 'Bricolage Grotesque, sans-serif',
+      'font-size': '56',
+      'font-weight': '700',
+    });
+    text.textContent = game.title.slice(0, 2).toUpperCase();
 
     wrapper.appendChild(svg);
     return wrapper;
@@ -558,6 +480,7 @@ export function initTheBurrow() {
         span.textContent = text;
         els.heroMeta.appendChild(span);
       });
+      els.heroPlayBtn.textContent = state.games[0] ? `Play ${state.games[0].title}` : 'Add a Game';
     }
 
     const filtered = getFilteredGames();
@@ -566,7 +489,11 @@ export function initTheBurrow() {
     if (filtered.length === 0) {
       els.catalogSummary.textContent = '0 games';
       els.emptyState.classList.remove('is-hidden');
-      if (isFav && !state.searchQuery) {
+      if (isLibrary && state.games.length === 0 && !state.searchQuery) {
+        els.emptyTitle.textContent = 'No games in the catalog yet';
+        els.emptyDesc.textContent = 'Click Add Game to embed an iframe, or paste entries in Manage JSON.';
+        els.emptyActionBtn.textContent = 'Add Game';
+      } else if (isFav && !state.searchQuery) {
         els.emptyTitle.textContent = 'No favorites saved yet';
         els.emptyDesc.textContent = 'Click the heart button on any game card to pin it here.';
         els.emptyActionBtn.textContent = 'Browse Library';
@@ -841,6 +768,7 @@ export function initTheBurrow() {
 
     els.heroPlayBtn.addEventListener('click', () => {
       if (state.games[0]) openGame(state.games[0].id);
+      else openAddModal();
     });
 
     els.heroManageBtn.addEventListener('click', () => switchView('json'));
@@ -874,6 +802,10 @@ export function initTheBurrow() {
     });
 
     els.emptyActionBtn.addEventListener('click', () => {
+      if (state.activeView === 'library' && state.games.length === 0 && !state.searchQuery) {
+        openAddModal();
+        return;
+      }
       state.searchQuery = '';
       state.activeCategory = 'All';
       els.searchInput.value = '';
@@ -938,12 +870,12 @@ export function initTheBurrow() {
           return;
         }
         const cleaned = sanitizeGamesArray(parsed);
-        if (cleaned.length === 0) {
+        if (parsed.length > 0 && cleaned.length === 0) {
           setJsonStatus('No valid game entries found (check iframe src values)', 'error');
           return;
         }
         saveGames(cleaned);
-        setJsonStatus(`Saved ${cleaned.length} games`, 'success');
+        setJsonStatus(`Saved ${cleaned.length} ${cleaned.length === 1 ? 'game' : 'games'}`, 'success');
         showToast('Catalog updated');
       } catch (err) {
         setJsonStatus(`Invalid JSON: ${err.message}`, 'error');
@@ -1077,16 +1009,7 @@ export function initTheBurrow() {
     const customSaved = readJsonStorage(STORAGE_KEYS.catalog, null);
     state.games =
       Array.isArray(customSaved) && customSaved.length > 0
-        ? sanitizeGamesArray(customSaved).map((game) => {
-            const fixedSrc = game.src.replace(/^\/(games\/)/, '$1');
-            const fixedThumb = game.thumbnail.replace(/^\/(images\/)/, '$1');
-            return {
-              ...game,
-              src: fixedSrc,
-              thumbnail: fixedThumb,
-              iframe: fixedSrc !== game.src ? buildIframeTag(fixedSrc, game.title) : game.iframe,
-            };
-          })
+        ? sanitizeGamesArray(customSaved)
         : [...state.defaultGames];
 
     if (state.games[0]) {
