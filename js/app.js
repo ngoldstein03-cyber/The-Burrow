@@ -1,4 +1,4 @@
-export function initDeskPlay() {
+export function initTheBurrow() {
 
   const STORAGE_KEYS = {
     catalog: 'deskplay_custom_catalog_v1',
