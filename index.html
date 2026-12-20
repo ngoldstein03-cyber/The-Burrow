@@ -57,7 +57,7 @@
               Every game in this collection loads inside a clean iframe straight from games.json—no sign-in, no clutter, and easy to add your own links.
             </p>
             <div class="hero-meta" id="heroMeta">
-              <span>22 games</span>
+              <span>23 games</span>
               <span aria-hidden="true">·</span>
               <span>JSON iframe catalog</span>
               <span aria-hidden="true">·</span>
@@ -95,17 +95,24 @@
             <input
               type="search"
               id="searchInput"
-              placeholder="Search games or controls..."
+              placeholder="Search games, series, or genre..."
               aria-label="Search games"
               autocomplete="off"
             />
           </div>
 
-          <div class="filter-group" id="categoryFilters" role="tablist" aria-label="Filter by category">
-            <!-- Populated dynamically -->
+          <div class="filter-group" id="browseModeTabs" role="tablist" aria-label="Browse mode">
+            <button type="button" role="tab" class="filter-btn is-active" data-browse-mode="all" aria-selected="true">All Games</button>
+            <button type="button" role="tab" class="filter-btn" data-browse-mode="series" aria-selected="false">By Series</button>
+            <button type="button" role="tab" class="filter-btn" data-browse-mode="genre" aria-selected="false">By Genre</button>
           </div>
 
           <div class="toolbar-right">
+            <label class="sr-only" for="genreFilterSelect">Filter by genre</label>
+            <select id="genreFilterSelect" class="sort-select" aria-label="Filter by genre">
+              <option value="All">Genre: All</option>
+            </select>
+
             <label class="sr-only" for="sortSelect">Sort games</label>
             <select id="sortSelect" class="sort-select" aria-label="Sort games">
               <option value="featured">Sort: Featured</option>
@@ -138,7 +145,19 @@
           </div>
         </div>
 
+        <div class="folder-back-row is-hidden" id="folderBackRow">
+          <button type="button" class="btn-ghost" id="folderBackBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            <span id="folderBackLabel">All Series</span>
+          </button>
+          <h2 class="folder-heading" id="folderHeading"></h2>
+        </div>
+
         <div class="catalog-summary" id="catalogSummary">Loading games...</div>
+
+        <div class="folders-grid is-hidden" id="foldersGrid" aria-live="polite"></div>
 
         <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
 
@@ -247,6 +266,7 @@
             <pre class="guide-code"><code>{
   "id": "my-game",
   "title": "My Game",
+  "series": "Example Series",
   "category": "Arcade",
   "controls": "Arrow keys",
   "description": "Short summary.",
@@ -297,20 +317,32 @@
 
           <div class="form-row">
             <label class="form-field">
-              <span>Category</span>
+              <span>Genre</span>
               <select id="newGameCategory">
+                <option value="Action">Action</option>
                 <option value="Arcade">Arcade</option>
+                <option value="Cooking">Cooking</option>
+                <option value="Horror">Horror</option>
+                <option value="Platformer">Platformer</option>
+                <option value="Point &amp; Click">Point &amp; Click</option>
                 <option value="Puzzle">Puzzle</option>
-                <option value="Classic">Classic</option>
-                <option value="Reaction">Reaction</option>
+                <option value="Rhythm">Rhythm</option>
+                <option value="RPG">RPG</option>
+                <option value="Simulation">Simulation</option>
+                <option value="Strategy">Strategy</option>
               </select>
             </label>
 
             <label class="form-field">
-              <span>Controls</span>
-              <input type="text" id="newGameControls" placeholder="e.g. Mouse or Arrows" maxlength="48" />
+              <span>Series (optional)</span>
+              <input type="text" id="newGameSeries" placeholder="e.g. Papa's" maxlength="48" />
             </label>
           </div>
+
+          <label class="form-field">
+            <span>Controls</span>
+            <input type="text" id="newGameControls" placeholder="e.g. Mouse or Arrows" maxlength="48" />
+          </label>
 
           <label class="form-field">
             <span>Iframe code or URL</span>

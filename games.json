@@ -2,65 +2,72 @@
   {
     "id": "riddle-school",
     "title": "Riddle School",
-    "category": "Classic",
+    "category": "Point & Click",
     "controls": "Mouse",
     "description": "Point-and-click Flash classic where you solve puzzles and explore the school to escape class.",
-    "thumbnail": "images/riddle-school.jpg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/riddle-school/riddle-school.jpg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Riddle School"
   },
   {
     "id": "friday-night-funkin",
     "title": "Friday Night Funkin'",
-    "category": "Reaction",
+    "category": "Rhythm",
     "controls": "Arrow keys or WASD, Enter",
     "description": "Rhythm battle game where you hit arrow cues in time with the music across each week's tracks.",
-    "thumbnail": "images/friday-night-funkin.jpg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/cube/friday-night-funkin/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/friday-night-funkin.jpg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/cube/friday-night-funkin/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "five-nights-at-freddys",
     "title": "Five Nights at Freddy's",
-    "category": "Classic",
+    "category": "Horror",
     "controls": "Mouse",
     "description": "Monitor the security cameras, conserve power, and manage the office doors to survive the night shift.",
-    "thumbnail": "images/five-nights-at-freddys.jpg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys/fnaf/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/fnaf/five-nights-at-freddys.jpg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys/fnaf/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Five Nights at Freddy's"
   },
   {
     "id": "five-nights-at-freddys-2",
     "title": "Five Nights at Freddy's 2",
-    "category": "Classic",
+    "category": "Horror",
     "controls": "Mouse",
     "description": "Keep the music box wound, check the hallway and vents, and use your mask and flashlight to survive each night.",
-    "thumbnail": "images/five-nights-at-freddys-2.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys-2/fnaf-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/fnaf/five-nights-at-freddys-2.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys-2/fnaf-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Five Nights at Freddy's"
   },
   {
     "id": "chess",
     "title": "Chess",
-    "category": "Classic",
+    "category": "Strategy",
     "controls": "Mouse",
     "description": "Classic strategy board game where you plan moves, control the center, and work toward checkmate.",
-    "thumbnail": "images/chess.jpg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/unity3/chess/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/chess.jpg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/unity3/chess/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "riddle-school-transfer",
     "title": "Riddle School Transfer",
-    "category": "Classic",
+    "category": "Point & Click",
     "controls": "Mouse",
     "description": "Continue the point-and-click puzzle adventure in the Riddle School series with new rooms and clues to escape.",
-    "thumbnail": "images/riddle-school-transfer.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school-transfer/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/riddle-school/riddle-school-transfer.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school-transfer/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Riddle School"
   },
   {
     "id": "papas-cheeseria",
     "title": "Papa's Cheeseria",
-    "category": "Classic",
+    "category": "Cooking",
     "controls": "Mouse",
     "description": "Take orders, build custom grilled cheese sandwiches, grill them to perfection, and serve fries on the side.",
-    "thumbnail": "images/papas-cheeseria.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-cheeseria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/papas/papas-cheeseria.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-cheeseria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Papa's"
   },
   {
     "id": "learn-to-fly-2",
@@ -68,80 +75,89 @@
     "category": "Arcade",
     "controls": "Arrow keys and Space",
     "description": "Launch the penguin farther each run, earn cash from distance and obstacles, and upgrade your sled, glider, and boosts.",
-    "thumbnail": "images/learn-to-fly-2.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/learn-to-fly-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/learn-to-fly-2.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/learn-to-fly-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "papas-wingeria",
     "title": "Papa's Wingeria",
-    "category": "Classic",
+    "category": "Cooking",
     "controls": "Mouse",
     "description": "Fry wings, toss them in signature sauces, plate them neatly with dips and sides, and keep every customer happy.",
-    "thumbnail": "images/papas-wingeria.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-wingeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/papas/papas-wingeria.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-wingeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Papa's"
   },
   {
     "id": "fancy-pants-2",
     "title": "Fancy Pants 2",
-    "category": "Arcade",
+    "category": "Platformer",
     "controls": "Arrow keys and S to jump",
     "description": "Fast-paced hand-drawn platformer where you run, slide, wall-jump, and collect squiggles across stylized worlds.",
-    "thumbnail": "images/fancy-pants-2.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/fancy-pants-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/fancy-pants-2.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/fancy-pants-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "escaping-the-prison",
     "title": "Escaping the Prison",
-    "category": "Classic",
+    "category": "Point & Click",
     "controls": "Mouse",
     "description": "Choose your gadgets and split-second decisions to help Henry Stickmin break out and unlock every ending.",
-    "thumbnail": "images/escaping-the-prison.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/escaping-the-prison/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/henry-stickmin/escaping-the-prison.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/escaping-the-prison/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Henry Stickmin"
   },
   {
     "id": "ovo",
     "title": "OvO",
-    "category": "Arcade",
+    "category": "Platformer",
     "controls": "Arrow keys or WASD",
     "description": "Fast minimalist parkour platformer built around slides, dives, and wall jumps to reach each level's flag.",
-    "thumbnail": "images/ovo.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://unblocked-games.s3.amazonaws.com/games/2023/ovo/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/ovo.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://unblocked-games.s3.amazonaws.com/games/2023/ovo/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "fleeing-the-complex",
     "title": "Fleeing the Complex",
-    "category": "Classic",
+    "category": "Point & Click",
     "controls": "Mouse",
     "description": "Team up with Ellie and pick from branching gadgets and quick choices to escape The Wall.",
-    "thumbnail": "images/fleeing-the-complex.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/fleeing-the-complex/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/henry-stickmin/fleeing-the-complex.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/fleeing-the-complex/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Henry Stickmin"
   },
   {
     "id": "papas-pizzeria",
     "title": "Papa's Pizzeria",
-    "category": "Classic",
+    "category": "Cooking",
     "controls": "Mouse",
     "description": "Take orders, arrange toppings, bake pizzas to the exact timer, slice accurately, and serve each customer.",
-    "thumbnail": "images/papas-pizzeria.jpg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-pizzeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/papas/papas-pizzeria.jpg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-pizzeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": "Papa's"
   },
   {
     "id": "cactus-mccoy-2",
     "title": "Cactus McCoy 2",
-    "category": "Arcade",
+    "category": "Platformer",
     "controls": "Arrow keys, A to jump, S to attack",
     "description": "Side-scrolling action brawler where you battle bandits, swap weapons, and hunt treasure across the ruins of Calavera.",
-    "thumbnail": "images/cactus-mccoy-2.svg",
-    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/cactus-mccoy-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+    "thumbnail": "images/standalone/cactus-mccoy-2.svg",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/cactus-mccoy-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
+    "series": ""
   },
   {
     "id": "swordfight",
     "title": "Swordfight",
-    "category": "Arcade",
+    "category": "Action",
     "controls": "Keyboard or mouse",
     "description": "Head-to-head sword dueling action game where timing your strikes and blocks decides the match.",
-    "thumbnail": "images/swordfight.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Swordfight/index.html\" title=\"Swordfight game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/standalone/swordfight.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Swordfight/index.html\" title=\"Swordfight game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": ""
   },
   {
     "id": "portal-flash",
@@ -149,44 +165,49 @@
     "category": "Puzzle",
     "controls": "WASD or Arrows, Mouse to shoot portals",
     "description": "2D Flash adaptation of Portal where you fire linked portals to solve physics-based test chambers.",
-    "thumbnail": "images/portal-flash.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Portal%20Flash/index.html\" title=\"Portal Flash game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/standalone/portal-flash.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Portal%20Flash/index.html\" title=\"Portal Flash game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": ""
   },
   {
     "id": "bad-time-simulator",
     "title": "Bad Time Simulator",
-    "category": "Reaction",
+    "category": "Action",
     "controls": "Arrow keys, Z to confirm, X to cancel",
     "description": "Precision bullet-hell boss battle simulator built around fast dodging, timing, and pattern memory.",
-    "thumbnail": "images/bad-time-simulator.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Time%20Simulator/index.html\" title=\"Bad Time Simulator game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/undertale/bad-time-simulator.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Time%20Simulator/index.html\" title=\"Bad Time Simulator game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": "Undertale / Deltarune"
   },
   {
     "id": "happy-wheels",
     "title": "Happy Wheels",
-    "category": "Arcade",
+    "category": "Platformer",
     "controls": "Arrow keys, Space, Shift, Ctrl",
     "description": "Ragdoll physics obstacle course game where you navigate hazard-filled user-made levels to reach the finish line.",
-    "thumbnail": "images/happy-wheels.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Happy%20Wheels/index.html\" title=\"Happy Wheels game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/standalone/happy-wheels.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Happy%20Wheels/index.html\" title=\"Happy Wheels game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": ""
   },
   {
     "id": "deltarune",
     "title": "Deltarune",
-    "category": "Classic",
+    "category": "RPG",
     "controls": "Arrow keys, Z to confirm, X to cancel",
     "description": "Story-driven RPG adventure featuring turn-based battles, bullet-dodging defense phases, and party exploration.",
-    "thumbnail": "images/deltarune.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Deltarune/index.html\" title=\"Deltarune game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/undertale/deltarune.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Deltarune/index.html\" title=\"Deltarune game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": "Undertale / Deltarune"
   },
   {
     "id": "pokemon-emerald",
     "title": "Pokemon Emerald",
-    "category": "Classic",
+    "category": "RPG",
     "controls": "Arrow keys, Z/X or Enter",
     "description": "Classic handheld RPG adventure across the Hoenn region where you catch, train, and battle your team.",
-    "thumbnail": "images/pokemon-emerald.jpg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Pokemon%20Emerald/index.html\" title=\"Pokemon Emerald game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/standalone/pokemon-emerald.jpg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Pokemon%20Emerald/index.html\" title=\"Pokemon Emerald game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": ""
   },
   {
     "id": "bad-piggies",
@@ -194,7 +215,18 @@
     "category": "Puzzle",
     "controls": "Mouse and keyboard",
     "description": "Build quirky contraptions from wheels, fans, and rockets to steer the piggies across each level to the finish.",
-    "thumbnail": "images/bad-piggies.svg",
-    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Piggies/index.html\" title=\"Bad Piggies game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>"
+    "thumbnail": "images/standalone/bad-piggies.svg",
+    "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Bad%20Piggies/index.html\" title=\"Bad Piggies game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "tomodachi-collection",
+    "title": "Tomodachi Collection",
+    "category": "Simulation",
+    "controls": "Mouse and keyboard",
+    "description": "Quirky island life simulation classic where you create residents, decorate apartments, and watch their daily lives unfold.",
+    "thumbnail": "images/standalone/tomodachi-collection.jpg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://db2.duckmath.org/2026/em/tomodachi-collection/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
   }
 ]

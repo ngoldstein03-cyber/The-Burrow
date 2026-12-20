@@ -8,12 +8,29 @@ export function initTheBurrow() {
     theme: 'deskplay_theme_v1',
   };
 
-  const CATEGORIES = ['All', 'Arcade', 'Puzzle', 'Classic', 'Reaction'];
+  const CATEGORIES = [
+    'All',
+    'Action',
+    'Arcade',
+    'Cooking',
+    'Horror',
+    'Platformer',
+    'Point & Click',
+    'Puzzle',
+    'Rhythm',
+    'RPG',
+    'Simulation',
+    'Strategy',
+  ];
+
+  const STANDALONE_LABEL = 'Standalone';
 
   const state = {
     defaultGames: [],
     games: [],
     activeView: 'library', // 'library' | 'favorites' | 'recent' | 'json' | 'player'
+    browseMode: 'all', // 'all' | 'series' | 'genre'
+    activeFolder: null,
     activeCategory: 'All',
     searchQuery: '',
     sortBy: 'featured',
@@ -44,13 +61,20 @@ export function initTheBurrow() {
 
     catalogToolbar: document.getElementById('catalogToolbar'),
     searchInput: document.getElementById('searchInput'),
-    categoryFilters: document.getElementById('categoryFilters'),
+    browseModeTabs: document.getElementById('browseModeTabs'),
+    browseModeBtns: Array.from(document.querySelectorAll('[data-browse-mode]')),
+    genreFilterSelect: document.getElementById('genreFilterSelect'),
     sortSelect: document.getElementById('sortSelect'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeIconSun: document.getElementById('themeIconSun'),
     themeIconMoon: document.getElementById('themeIconMoon'),
 
+    folderBackRow: document.getElementById('folderBackRow'),
+    folderBackBtn: document.getElementById('folderBackBtn'),
+    folderBackLabel: document.getElementById('folderBackLabel'),
+    folderHeading: document.getElementById('folderHeading'),
     catalogSummary: document.getElementById('catalogSummary'),
+    foldersGrid: document.getElementById('foldersGrid'),
     gamesGrid: document.getElementById('gamesGrid'),
     emptyState: document.getElementById('emptyState'),
     emptyTitle: document.getElementById('emptyTitle'),
@@ -94,6 +118,7 @@ export function initTheBurrow() {
     addGameForm: document.getElementById('addGameForm'),
     newGameTitle: document.getElementById('newGameTitle'),
     newGameCategory: document.getElementById('newGameCategory'),
+    newGameSeries: document.getElementById('newGameSeries'),
     newGameControls: document.getElementById('newGameControls'),
     newGameIframe: document.getElementById('newGameIframe'),
     newGameDescription: document.getElementById('newGameDescription'),
@@ -199,6 +224,7 @@ export function initTheBurrow() {
     return {
       id,
       title,
+      series: String(raw.series || '').trim(),
       category: String(raw.category || 'Arcade').trim() || 'Arcade',
       controls: String(raw.controls || 'Keyboard or mouse').trim() || 'Keyboard or mouse',
       description:
@@ -236,6 +262,7 @@ export function initTheBurrow() {
         id: g.id,
         title: g.title,
         category: g.category,
+        series: g.series || '',
         controls: g.controls,
         description: g.description,
         thumbnail: g.thumbnail || '',
@@ -349,7 +376,12 @@ export function initTheBurrow() {
     const meta = document.createElement('div');
     meta.className = 'card-meta';
     const plays = state.playCounts[game.id] || 0;
-    const parts = [game.category, plays > 0 ? `${plays} ${plays === 1 ? 'play' : 'plays'}` : game.controls];
+    const parts = game.series
+      ? [game.series, game.category]
+      : [game.category, plays > 0 ? `${plays} ${plays === 1 ? 'play' : 'plays'}` : game.controls];
+    if (game.series && plays > 0) {
+      parts.push(`${plays} ${plays === 1 ? 'play' : 'plays'}`);
+    }
     parts.forEach((part, idx) => {
       if (idx > 0) {
         const sep = document.createElement('span');
@@ -384,31 +416,157 @@ export function initTheBurrow() {
     return card;
   }
 
-  function renderCategoryFilters() {
-    els.categoryFilters.replaceChildren();
-    const present = new Set(state.games.map((g) => g.category));
-    const ordered = [...CATEGORIES.filter((c) => c === 'All' || present.has(c))];
-    present.forEach((cat) => {
-      if (!ordered.includes(cat)) ordered.push(cat);
+  function buildFolderGroups(mode) {
+    const map = new Map();
+    state.games.forEach((game) => {
+      const key =
+        mode === 'series'
+          ? game.series || STANDALONE_LABEL
+          : game.category || 'Arcade';
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(game);
     });
+
+    const groups = Array.from(map.entries()).map(([name, games]) => {
+      const secondarySet = new Set(
+        mode === 'series'
+          ? games.map((g) => g.category)
+          : games.map((g) => g.series).filter(Boolean)
+      );
+      return {
+        name,
+        games,
+        secondaryLabel:
+          mode === 'series'
+            ? secondarySet.size === 1
+              ? Array.from(secondarySet)[0]
+              : `${secondarySet.size} genres`
+            : secondarySet.size > 0
+              ? `${secondarySet.size} ${secondarySet.size === 1 ? 'series' : 'series'}`
+              : 'Standalone',
+      };
+    });
+
+    if (mode === 'series') {
+      groups.sort((a, b) => {
+        if (a.name === STANDALONE_LABEL) return 1;
+        if (b.name === STANDALONE_LABEL) return -1;
+        if (b.games.length !== a.games.length) return b.games.length - a.games.length;
+        return a.name.localeCompare(b.name);
+      });
+    } else {
+      groups.sort((a, b) => {
+        if (b.games.length !== a.games.length) return b.games.length - a.games.length;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    return groups;
+  }
+
+  function createFolderCard(folder) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'folder-card';
+    card.setAttribute('aria-label', `Open ${folder.name} folder (${folder.games.length} ${folder.games.length === 1 ? 'game' : 'games'})`);
+    card.addEventListener('click', () => {
+      state.activeFolder = folder.name;
+      renderCatalog();
+    });
+
+    const previewGames = folder.games.slice(0, 4);
+    const mosaic = document.createElement('div');
+    const countClass =
+      previewGames.length === 1
+        ? 'count-1'
+        : previewGames.length === 2
+          ? 'count-2'
+          : 'count-multi';
+    mosaic.className = `folder-mosaic ${countClass}`;
+
+    previewGames.forEach((game) => {
+      const tile = document.createElement('div');
+      tile.className = 'folder-mosaic-tile';
+
+      const appendFallback = () => {
+        const fb = document.createElement('div');
+        fb.className = 'folder-mosaic-fallback';
+        fb.textContent = game.title.slice(0, 2).toUpperCase();
+        tile.replaceChildren(fb);
+      };
+
+      if (game.thumbnail) {
+        const img = document.createElement('img');
+        img.src = game.thumbnail;
+        img.alt = '';
+        img.setAttribute('referrerpolicy', 'no-referrer');
+        img.loading = 'lazy';
+        img.addEventListener('error', appendFallback);
+        tile.appendChild(img);
+      } else {
+        appendFallback();
+      }
+      mosaic.appendChild(tile);
+    });
+
+    const body = document.createElement('div');
+    body.className = 'folder-body';
+
+    const title = document.createElement('h3');
+    title.className = 'folder-title';
+    title.textContent = folder.name;
+
+    const meta = document.createElement('div');
+    meta.className = 'folder-meta';
+    const countText = `${folder.games.length} ${folder.games.length === 1 ? 'game' : 'games'}`;
+    [countText, folder.secondaryLabel].forEach((part, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        meta.appendChild(sep);
+      }
+      const span = document.createElement('span');
+      span.textContent = part;
+      meta.appendChild(span);
+    });
+
+    body.appendChild(title);
+    body.appendChild(meta);
+    card.appendChild(mosaic);
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderCategoryFilters() {
+    if (!els.genreFilterSelect) return;
+    const present = new Set(state.games.map((g) => g.category).filter(Boolean));
+    const ordered = [...CATEGORIES.filter((c) => c === 'All' || present.has(c))];
+    Array.from(present)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((cat) => {
+        if (!ordered.includes(cat)) ordered.push(cat);
+      });
 
     if (!ordered.includes(state.activeCategory)) {
       state.activeCategory = 'All';
     }
 
+    els.genreFilterSelect.replaceChildren();
     ordered.forEach((cat) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
-      btn.className = `filter-btn${state.activeCategory === cat ? ' is-active' : ''}`;
-      btn.setAttribute('aria-selected', String(state.activeCategory === cat));
-      btn.textContent = cat;
-      btn.addEventListener('click', () => {
-        state.activeCategory = cat;
-        renderCategoryFilters();
-        renderCatalog();
-      });
-      els.categoryFilters.appendChild(btn);
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat === 'All' ? 'Genre: All' : cat;
+      els.genreFilterSelect.appendChild(opt);
+    });
+    els.genreFilterSelect.value = state.activeCategory;
+  }
+
+  function updateBrowseModeTabs() {
+    els.browseModeBtns.forEach((btn) => {
+      const active = btn.dataset.browseMode === state.browseMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
     });
   }
 
@@ -422,14 +580,20 @@ export function initTheBurrow() {
       list = state.recent.map((id) => byId.get(id)).filter(Boolean);
     }
 
-    if (state.activeCategory !== 'All' && state.activeView === 'library') {
-      list = list.filter((g) => g.category === state.activeCategory);
+    if (state.activeView === 'library') {
+      if (state.browseMode === 'series' && state.activeFolder) {
+        list = list.filter((g) => (g.series || STANDALONE_LABEL) === state.activeFolder);
+      } else if (state.browseMode === 'genre' && state.activeFolder) {
+        list = list.filter((g) => g.category === state.activeFolder);
+      } else if (state.browseMode === 'all' && state.activeCategory !== 'All') {
+        list = list.filter((g) => g.category === state.activeCategory);
+      }
     }
 
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
       list = list.filter((g) =>
-        `${g.title} ${g.category} ${g.controls} ${g.description}`.toLowerCase().includes(q)
+        `${g.title} ${g.series} ${g.category} ${g.controls} ${g.description}`.toLowerCase().includes(q)
       );
     }
 
@@ -446,10 +610,17 @@ export function initTheBurrow() {
     const isLibrary = state.activeView === 'library';
     const isFav = state.activeView === 'favorites';
     const isRecent = state.activeView === 'recent';
+    const hasSearch = state.searchQuery.trim().length > 0;
+    const showFoldersOverview =
+      isLibrary && state.browseMode !== 'all' && !state.activeFolder && !hasSearch;
+    const showFolderContents =
+      isLibrary && state.browseMode !== 'all' && Boolean(state.activeFolder);
 
     els.heroBanner.classList.toggle('is-hidden', !isLibrary);
     els.subViewHeader.classList.toggle('is-hidden', isLibrary);
-    els.categoryFilters.classList.toggle('is-hidden', !isLibrary);
+    els.browseModeTabs.classList.toggle('is-hidden', !isLibrary);
+    els.genreFilterSelect.classList.toggle('is-hidden', !isLibrary || state.browseMode !== 'all');
+    updateBrowseModeTabs();
 
     if (isFav) {
       els.subViewTitle.textContent = 'Favorites';
@@ -483,6 +654,40 @@ export function initTheBurrow() {
       els.heroPlayBtn.textContent = state.games[0] ? `Play ${state.games[0].title}` : 'Add a Game';
     }
 
+    els.folderBackRow.classList.toggle('is-hidden', !showFolderContents);
+    if (showFolderContents) {
+      els.folderBackLabel.textContent = state.browseMode === 'series' ? 'All Series' : 'All Genres';
+      els.folderHeading.textContent = state.activeFolder;
+    }
+
+    if (showFoldersOverview) {
+      const folders = buildFolderGroups(state.browseMode);
+      els.gamesGrid.classList.add('is-hidden');
+      els.gamesGrid.replaceChildren();
+      els.foldersGrid.replaceChildren();
+
+      if (folders.length === 0) {
+        els.foldersGrid.classList.add('is-hidden');
+        els.catalogSummary.textContent = '0 folders';
+        els.emptyState.classList.remove('is-hidden');
+        els.emptyTitle.textContent = 'No games in the catalog yet';
+        els.emptyDesc.textContent = 'Click Add Game to embed an iframe, or paste entries in Manage JSON.';
+        els.emptyActionBtn.textContent = 'Add Game';
+        return;
+      }
+
+      els.emptyState.classList.add('is-hidden');
+      els.foldersGrid.classList.remove('is-hidden');
+      const noun = state.browseMode === 'series' ? 'series folders' : 'genre folders';
+      els.catalogSummary.textContent = `${folders.length} ${noun} · ${state.games.length} games`;
+      folders.forEach((folder) => els.foldersGrid.appendChild(createFolderCard(folder)));
+      return;
+    }
+
+    els.foldersGrid.classList.add('is-hidden');
+    els.foldersGrid.replaceChildren();
+    els.gamesGrid.classList.remove('is-hidden');
+
     const filtered = getFilteredGames();
     els.gamesGrid.replaceChildren();
 
@@ -503,7 +708,7 @@ export function initTheBurrow() {
         els.emptyActionBtn.textContent = 'Browse Library';
       } else {
         els.emptyTitle.textContent = 'No games match your search';
-        els.emptyDesc.textContent = 'Try another keyword or switch back to all categories.';
+        els.emptyDesc.textContent = 'Try another keyword or switch back to all games.';
         els.emptyActionBtn.textContent = 'Reset Filters';
       }
       return;
@@ -531,7 +736,7 @@ export function initTheBurrow() {
       title.textContent = game.title;
       const meta = document.createElement('div');
       meta.className = 'entry-row-meta';
-      meta.textContent = `${game.category} · ${game.src}`;
+      meta.textContent = `${game.series ? `${game.series} · ` : ''}${game.category} · ${game.src}`;
       info.appendChild(title);
       info.appendChild(meta);
 
@@ -607,7 +812,10 @@ export function initTheBurrow() {
     els.playerTitle.textContent = game.title;
     els.playerMeta.replaceChildren();
     const plays = state.playCounts[game.id];
-    [game.category, game.controls, `${plays} ${plays === 1 ? 'play' : 'plays'}`].forEach((part, idx) => {
+    const playerParts = game.series
+      ? [game.series, game.category, game.controls, `${plays} ${plays === 1 ? 'play' : 'plays'}`]
+      : [game.category, game.controls, `${plays} ${plays === 1 ? 'play' : 'plays'}`];
+    playerParts.forEach((part, idx) => {
       if (idx > 0) {
         const sep = document.createElement('span');
         sep.setAttribute('aria-hidden', 'true');
@@ -753,17 +961,30 @@ export function initTheBurrow() {
     els.brandLink.addEventListener('click', (e) => {
       e.preventDefault();
       state.activeCategory = 'All';
+      state.browseMode = 'all';
+      state.activeFolder = null;
       state.searchQuery = '';
       els.searchInput.value = '';
+      renderCategoryFilters();
       switchView('library');
     });
 
     els.navLinks.forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
+      btn.addEventListener('click', () => {
+        if (btn.dataset.view === 'library') {
+          state.activeFolder = null;
+        }
+        switchView(btn.dataset.view);
+      });
     });
 
     els.footerLinks.forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
+      btn.addEventListener('click', () => {
+        if (btn.dataset.view === 'library') {
+          state.activeFolder = null;
+        }
+        switchView(btn.dataset.view);
+      });
     });
 
     els.heroPlayBtn.addEventListener('click', () => {
@@ -772,6 +993,24 @@ export function initTheBurrow() {
     });
 
     els.heroManageBtn.addEventListener('click', () => switchView('json'));
+
+    els.browseModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.browseMode = btn.dataset.browseMode;
+        state.activeFolder = null;
+        renderCatalog();
+      });
+    });
+
+    els.genreFilterSelect.addEventListener('change', (e) => {
+      state.activeCategory = e.target.value;
+      renderCatalog();
+    });
+
+    els.folderBackBtn.addEventListener('click', () => {
+      state.activeFolder = null;
+      renderCatalog();
+    });
 
     els.searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
@@ -808,6 +1047,7 @@ export function initTheBurrow() {
       }
       state.searchQuery = '';
       state.activeCategory = 'All';
+      state.activeFolder = null;
       els.searchInput.value = '';
       renderCategoryFilters();
       switchView('library');
@@ -973,6 +1213,7 @@ export function initTheBurrow() {
       const newEntry = {
         id: slugify(title),
         title,
+        series: els.newGameSeries.value.trim(),
         category: els.newGameCategory.value,
         controls: els.newGameControls.value.trim() || 'Keyboard or mouse',
         description:
