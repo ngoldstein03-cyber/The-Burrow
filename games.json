@@ -52,5 +52,23 @@
     "description": "Continue the point-and-click puzzle adventure in the Riddle School series with new rooms and clues to escape.",
     "thumbnail": "",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school-transfer/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "papas-cheeseria",
+    "title": "Papa's Cheeseria",
+    "category": "Classic",
+    "controls": "Mouse",
+    "description": "Take orders, build custom grilled cheese sandwiches, grill them to perfection, and serve fries on the side.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-cheeseria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
+  },
+  {
+    "id": "learn-to-fly-2",
+    "title": "Learn to Fly 2",
+    "category": "Arcade",
+    "controls": "Arrow keys and Space",
+    "description": "Launch the penguin farther each run, earn cash from distance and obstacles, and upgrade your sled, glider, and boosts.",
+    "thumbnail": "",
+    "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/learn-to-fly-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>"
   }
 ]
