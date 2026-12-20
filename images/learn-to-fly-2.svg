@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#f0f9ff"/></linearGradient>
+    <linearGradient id="flame" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="326" cy="64" r="28" fill="#fef9c3"/>
+  <g fill="#ffffff" opacity="0.82"><ellipse cx="90" cy="70" rx="44" ry="16"/><ellipse cx="116" cy="62" rx="28" ry="14"/><ellipse cx="290" cy="116" rx="38" ry="14"/></g>
+  <path d="M0 248 Q120 196 208 248 L400 248 V300 H0 Z" fill="#e2e8f0"/>
+  <path d="M0 248 Q120 196 208 248" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <path d="M0 264 H400 V300 H0 Z" fill="#0284c7" opacity="0.22"/>
+  <g transform="translate(210 132) rotate(-20)">
+    <polygon points="-28,16 -96,4 -74,20 -104,28 -28,28" fill="url(#flame)"/>
+    <rect x="-34" y="18" width="90" height="10" rx="5" fill="#b45309"/>
+    <path d="M-38 30 H62 Q78 30 78 16" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="10" cy="2" rx="22" ry="18" fill="#0f172a"/>
+    <ellipse cx="18" cy="4" rx="12" ry="11" fill="#f8fafc"/>
+    <polygon points="30,-6 44,-2 30,4" fill="#f97316"/>
+    <circle cx="24" cy="-6" r="3" fill="#0f172a"/>
+    <rect x="-26" y="4" width="22" height="14" rx="4" fill="#ef4444"/>
+  </g>
+</svg>

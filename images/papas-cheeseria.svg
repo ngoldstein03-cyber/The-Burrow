@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f5c63"/><stop offset="100%" stop-color="#0b4047"/></linearGradient>
+    <linearGradient id="bread" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6c470"/><stop offset="100%" stop-color="#c97d28"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="#156b73" opacity="0.5"><rect x="0" y="0" width="50" height="50"/><rect x="100" y="0" width="50" height="50"/><rect x="200" y="0" width="50" height="50"/><rect x="300" y="0" width="50" height="50"/><rect x="50" y="50" width="50" height="50"/><rect x="150" y="50" width="50" height="50"/><rect x="250" y="50" width="50" height="50"/><rect x="350" y="50" width="50" height="50"/></g>
+  <rect x="0" y="218" width="400" height="82" fill="#e9dfc9"/>
+  <ellipse cx="200" cy="226" rx="146" ry="28" fill="#ffffff"/>
+  <ellipse cx="200" cy="224" rx="124" ry="20" fill="#f1f5f9"/>
+  <path d="M98 184 L298 184 L286 218 L110 218 Z" fill="url(#bread)" stroke="#8c4f13" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M94 166 Q140 198 182 174 Q212 198 250 172 Q284 196 306 166 L296 148 H104 Z" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+  <path d="M108 122 Q200 72 292 122 L302 152 H98 Z" fill="url(#bread)" stroke="#8c4f13" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#f59e0b" opacity="0.5"><circle cx="164" cy="120" r="8"/><circle cx="222" cy="116" r="10"/><circle cx="256" cy="134" r="6"/><circle cx="138" cy="136" r="5"/></g>
+  <g fill="#fb923c" stroke="#9a3412" stroke-width="2.5">
+    <rect x="52" y="182" width="14" height="54" rx="6" transform="rotate(-18 59 209)"/>
+    <rect x="72" y="176" width="14" height="56" rx="6" transform="rotate(-6 79 204)"/>
+    <rect x="316" y="184" width="14" height="52" rx="6" transform="rotate(14 323 210)"/>
+  </g>
+</svg>

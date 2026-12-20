@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#09071a"/><stop offset="65%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+    <linearGradient id="fountain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#a5b4fc"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="#e0e7ff" opacity="0.85"><circle cx="64" cy="54" r="2.5"/><circle cx="122" cy="96" r="2"/><circle cx="294" cy="48" r="3"/><circle cx="348" cy="108" r="2.5"/><circle cx="88" cy="196" r="2"/></g>
+  <rect x="166" y="0" width="68" height="260" fill="url(#fountain)" opacity="0.45"/>
+  <rect x="184" y="0" width="32" height="260" fill="#c7d2fe" opacity="0.35"/>
+  <polygon points="0,300 0,248 400,248 400,300" fill="#0f0c29"/>
+  <g fill="#f8fafc" opacity="0.9">
+    <polygon points="200,82 222,120 178,120"/>
+    <polygon points="172,128 194,166 150,166"/>
+    <polygon points="228,128 250,166 206,166"/>
+  </g>
+  <path d="M200 226 C200 226 174 208 174 190 C174 180 182 174 190 174 C195 174 198 177 200 181 C202 177 205 174 210 174 C218 174 226 180 226 190 C226 208 200 226 200 226 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e5e7eb"/>
+  <g stroke="#cbd5e1" stroke-width="2">
+    <line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="300" y1="0" x2="300" y2="300"/>
+    <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/>
+  </g>
+  <ellipse cx="98" cy="150" rx="34" ry="82" fill="none" stroke="#06b6d4" stroke-width="14"/>
+  <ellipse cx="98" cy="150" rx="22" ry="66" fill="#0f172a"/>
+  <ellipse cx="302" cy="150" rx="34" ry="82" fill="none" stroke="#f97316" stroke-width="14"/>
+  <ellipse cx="302" cy="150" rx="22" ry="66" fill="#0f172a"/>
+  <g transform="translate(174 126) rotate(-14)">
+    <rect width="52" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+    <circle cx="26" cy="26" r="10" fill="#ec4899"/>
+  </g>
+  <line x1="122" y1="150" x2="162" y2="150" stroke="#06b6d4" stroke-width="4" stroke-dasharray="6 6"/>
+  <line x1="238" y1="150" x2="278" y2="150" stroke="#f97316" stroke-width="4" stroke-dasharray="6 6"/>
+</svg>
