@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071624"/><stop offset="65%" stop-color="#123a59"/><stop offset="100%" stop-color="#1e5e8a"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#082f49"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="#f0f9ff" opacity="0.82"><circle cx="52" cy="82" r="2.2"/><circle cx="128" cy="118" r="2.4"/><circle cx="284" cy="54" r="2.2"/><circle cx="352" cy="132" r="2.8"/><circle cx="74" cy="172" r="2"/><circle cx="328" cy="208" r="2"/></g>
+  <rect x="166" y="0" width="68" height="252" fill="url(#beam)" opacity="0.42"/>
+  <rect x="184" y="0" width="32" height="252" fill="#f0f9ff" opacity="0.30"/>
+  <polygon points="0,300 0,248 400,248 400,300" fill="#091b2b"/>
+  <line x1="0" y1="248" x2="400" y2="248" stroke="#f0f9ff" stroke-opacity="0.16" stroke-width="2"/>
+  <g fill="#f0f9ff" opacity="0.9">
+        <circle cx="174" cy="76" r="5"/>
+        <path d="M179 76 V54 L195 50 V72" fill="none" stroke="#fde68a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="226" cy="86" r="4"/>
+      </g>
+  <g>
+        <rect x="164" y="114" width="72" height="118" rx="8" fill="#f8fafc" stroke="#fde68a" stroke-width="2.5"/>
+        <polygon points="154,118 200,86 246,118" fill="#fb7185" stroke="#ffe4e6" stroke-width="2.5"/>
+        <rect x="176" y="130" width="16" height="16" rx="3" fill="#38bdf8"/>
+        <rect x="208" y="130" width="16" height="16" rx="3" fill="#fde047"/>
+        <rect x="176" y="158" width="16" height="16" rx="3" fill="#a78bfa"/>
+        <rect x="208" y="158" width="16" height="16" rx="3" fill="#4ade80"/>
+        <rect x="176" y="186" width="16" height="16" rx="3" fill="#fb923c"/>
+        <rect x="208" y="186" width="16" height="16" rx="3" fill="#38bdf8"/>
+        <path d="M192 232 V214 H208 V232 Z" fill="#f43f5e"/>
+      </g>
+</svg>

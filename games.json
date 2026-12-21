@@ -5,7 +5,7 @@
     "category": "Point & Click",
     "controls": "Mouse",
     "description": "Point-and-click Flash classic where you solve puzzles and explore the school to escape class.",
-    "thumbnail": "images/riddle-school/riddle-school.jpg",
+    "thumbnail": "images/riddle-school/riddle-school.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/flash/riddle-school/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
     "series": "Riddle School"
   },
@@ -15,7 +15,7 @@
     "category": "Rhythm",
     "controls": "Arrow keys or WASD, Enter",
     "description": "Rhythm battle game where you hit arrow cues in time with the music across each week's tracks.",
-    "thumbnail": "images/standalone/friday-night-funkin.jpg",
+    "thumbnail": "images/standalone/friday-night-funkin.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/cube/friday-night-funkin/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
     "series": ""
   },
@@ -25,7 +25,7 @@
     "category": "Horror",
     "controls": "Mouse",
     "description": "Monitor the security cameras, conserve power, and manage the office doors to survive the night shift.",
-    "thumbnail": "images/fnaf/five-nights-at-freddys.jpg",
+    "thumbnail": "images/fnaf/five-nights-at-freddys.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/more2/five-nights-at-freddys/fnaf/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
     "series": "Five Nights at Freddy's"
   },
@@ -45,7 +45,7 @@
     "category": "Strategy",
     "controls": "Mouse",
     "description": "Classic strategy board game where you plan moves, control the center, and work toward checkmate.",
-    "thumbnail": "images/standalone/chess.jpg",
+    "thumbnail": "images/standalone/chess.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2025/unity3/chess/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
     "series": ""
   },
@@ -95,9 +95,9 @@
     "category": "Platformer",
     "controls": "Arrow keys and S to jump",
     "description": "Fast-paced hand-drawn platformer where you run, slide, wall-jump, and collect squiggles across stylized worlds.",
-    "thumbnail": "images/standalone/fancy-pants-2.svg",
+    "thumbnail": "images/fancy-pants/fancy-pants-2.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/fancy-pants-2/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
-    "series": ""
+    "series": "Fancy Pants"
   },
   {
     "id": "escaping-the-prison",
@@ -135,7 +135,7 @@
     "category": "Cooking",
     "controls": "Mouse",
     "description": "Take orders, arrange toppings, bake pizzas to the exact timer, slice accurately, and serve each customer.",
-    "thumbnail": "images/papas/papas-pizzeria.jpg",
+    "thumbnail": "images/papas/papas-pizzeria.svg",
     "iframe": "<iframe id=\"gameFrame\" width=\"1060\" height=\"660\" src=\"https://d23tskfudfp1j.cloudfront.net/games/2024/flash/papas-pizzeria/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\"></iframe>",
     "series": "Papa's"
   },
@@ -205,7 +205,7 @@
     "category": "RPG",
     "controls": "Arrow keys, Z/X or Enter",
     "description": "Classic handheld RPG adventure across the Hoenn region where you catch, train, and battle your team.",
-    "thumbnail": "images/standalone/pokemon-emerald.jpg",
+    "thumbnail": "images/standalone/pokemon-emerald.svg",
     "iframe": "<iframe id=\"gameFrame\" src=\"https://chromebookunlocked.github.io/games/Pokemon%20Emerald/index.html\" title=\"Pokemon Emerald game\" allow=\"fullscreen; autoplay; encrypted-media\" allowfullscreen=\"\" tabindex=\"0\" class=\"active\"></iframe>",
     "series": ""
   },
@@ -225,8 +225,148 @@
     "category": "Simulation",
     "controls": "Mouse and keyboard",
     "description": "Quirky island life simulation classic where you create residents, decorate apartments, and watch their daily lives unfold.",
-    "thumbnail": "images/standalone/tomodachi-collection.jpg",
+    "thumbnail": "images/standalone/tomodachi-collection.svg",
     "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://db2.duckmath.org/2026/em/tomodachi-collection/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
     "series": ""
+  },
+  {
+    "id": "meat-boy",
+    "title": "Meat Boy",
+    "category": "Platformer",
+    "controls": "Arrow keys, Space to jump, Shift to sprint",
+    "description": "Fast-paced precision Flash platformer where you leap past spinning sawblades and tight ledges to finish every stage.",
+    "thumbnail": "images/standalone/meat-boy.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://db.duckmath.org/html/meat/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "burrito-bison-launcha-libre",
+    "title": "Burrito Bison: Launcha Libre",
+    "category": "Arcade",
+    "controls": "Mouse or Space",
+    "description": "Slingshot a luchador bison through waves of gummy bears, smashing through candy walls and upgrading boosts to launch farther.",
+    "thumbnail": "images/standalone/burrito-bison-launcha-libre.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://d1wnrmoe2jrw0g.cloudfront.net/html/burrito_bison_launcha_libre/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "ragdoll-archers",
+    "title": "Ragdoll Archers",
+    "category": "Action",
+    "controls": "Mouse to aim & shoot, Space to jump",
+    "description": "Physics-driven bow-and-arrow action game where you aim, fire special arrows, and outlast rival archers across shifting platforms.",
+    "thumbnail": "images/standalone/ragdoll-archers.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/ragdoll-archers\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "super-mario-64",
+    "title": "Super Mario 64",
+    "category": "Platformer",
+    "controls": "Arrow keys, Space/X to jump, Z/Shift to crouch",
+    "description": "Classic 3D platformer adventure where you leap through magical castle paintings to explore worlds and collect Power Stars.",
+    "thumbnail": "images/standalone/super-mario-64.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://d1wnrmoe2jrw0g.cloudfront.net/html/super_mario_64/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "cookie-clicker",
+    "title": "Cookie Clicker",
+    "category": "Simulation",
+    "controls": "Mouse",
+    "description": "Classic idle clicker game where you bake cookies, hire grandmas, unlock factories, and build a sprawling cookie empire.",
+    "thumbnail": "images/standalone/cookie-clicker.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/cookie-clicker\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "raft-wars-2",
+    "title": "Raft Wars 2",
+    "category": "Action",
+    "controls": "Mouse to aim & fire",
+    "description": "Aim your tennis ball launcher and water grenades from a wooden raft to reclaim buried treasure from rival guards and water park invaders.",
+    "thumbnail": "images/standalone/raft-wars-2.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/raft-wars-2\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "vapor-trails",
+    "title": "Vapor Trails",
+    "category": "Platformer",
+    "controls": "Keyboard or gamepad (Tab for upgrades)",
+    "description": "Cyberpunk vaporwave pixel-art action platformer featuring fast acrobatic combat, ability chips, and interconnected neon ruins.",
+    "thumbnail": "images/standalone/vapor-trails.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/vapor-trails\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "clash-royale",
+    "title": "Clash Royale",
+    "category": "Strategy",
+    "controls": "Mouse",
+    "description": "Real-time lane strategy battle game where you spend elixir to deploy troops, spells, and defenses to knock down rival towers.",
+    "thumbnail": "images/standalone/clash-royale.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/clash-royale\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "the-binding-of-isaac",
+    "title": "The Binding of Isaac",
+    "category": "Action",
+    "controls": "WASD to move, Arrow keys to shoot, E/Space for items",
+    "description": "Classic Flash roguelike dungeon crawler where you explore randomized basement rooms, collect power-ups, and defeat bosses.",
+    "thumbnail": "images/standalone/the-binding-of-isaac.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://classroomlesson.github.io/basic-ruffle-player/html/thebindingofisaac/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "super-smash-flash",
+    "title": "Super Smash Flash",
+    "category": "Action",
+    "controls": "Arrow keys, Z to attack, X to jump, C to shield",
+    "description": "Classic Flash platform-fighting crossover where you battle rivals across floating stages and knock them off the arena.",
+    "thumbnail": "images/standalone/super-smash-flash.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/super-smash-flash\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "hollow-knight",
+    "title": "Hollow Knight",
+    "category": "Platformer",
+    "controls": "Arrow keys, Z to jump, X to slash, C to dash",
+    "description": "Atmospheric hand-drawn action platformer where you explore a vast underground kingdom, fight foes, and uncover hidden secrets.",
+    "thumbnail": "images/standalone/hollow-knight.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://d1wnrmoe2jrw0g.cloudfront.net/html/hollow_knight/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "doki-doki-literature-club",
+    "title": "Doki Doki Literature Club",
+    "category": "Horror",
+    "controls": "Mouse or Space/Enter",
+    "description": "Psychological horror visual novel set in a pastel high school poetry club where cheerful conversations take an eerie turn.",
+    "thumbnail": "images/standalone/doki-doki-literature-club.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" src=\"https://d2gve52fz9syn8.cloudfront.net/class/doki-doki-literature-club\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "alien-hominid",
+    "title": "Alien Hominid",
+    "category": "Action",
+    "controls": "Arrow keys, A to shoot, S to jump, D to throw grenade",
+    "description": "Classic hand-drawn Flash run-and-gun shooter where a tiny yellow alien battles waves of agents across city streets.",
+    "thumbnail": "images/standalone/alien-hominid.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://db.duckmath.org/html/alien_hominid/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": ""
+  },
+  {
+    "id": "fancy-pants-3",
+    "title": "Fancy Pants 3",
+    "category": "Platformer",
+    "controls": "Arrow keys, S to jump, A to swing pencil",
+    "description": "Hand-drawn acrobatic Flash platformer sequel featuring pirate battles, pencil sword combat, and sweeping wall-runs across Squiggleville.",
+    "thumbnail": "images/fancy-pants/fancy-pants-3.svg",
+    "iframe": "<iframe data-testid=\"test_app_frame\" id=\"test_app_frame\" allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" name=\"appFrame\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://db.duckmath.org/html/fpaworld3/index.html\" style=\"width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none;\"></iframe>",
+    "series": "Fancy Pants"
   }
 ]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#140d0a"/><stop offset="65%" stop-color="#362217"/><stop offset="100%" stop-color="#5e3824"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#451a03"/><stop offset="100%" stop-color="#fed7aa"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="#fff7ed" opacity="0.82"><circle cx="52" cy="82" r="2.2"/><circle cx="128" cy="118" r="2.4"/><circle cx="284" cy="54" r="2.2"/><circle cx="352" cy="132" r="2.8"/><circle cx="74" cy="172" r="2"/><circle cx="328" cy="208" r="2"/></g>
+  <rect x="166" y="0" width="68" height="252" fill="url(#beam)" opacity="0.42"/>
+  <rect x="184" y="0" width="32" height="252" fill="#fff7ed" opacity="0.30"/>
+  <polygon points="0,300 0,248 400,248 400,300" fill="#1a110d"/>
+  <line x1="0" y1="248" x2="400" y2="248" stroke="#fff7ed" stroke-opacity="0.16" stroke-width="2"/>
+  <g opacity="0.9">
+        <circle cx="200" cy="84" r="14" fill="#ef4444" stroke="#fca5a5" stroke-width="2.5"/>
+        <path d="M200 70 V60" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="206" cy="62" rx="6" ry="3" fill="#4ade80"/>
+      </g>
+  <g>
+        <path d="M184 128 C236 144 236 216 184 232" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+        <line x1="184" y1="128" x2="184" y2="232" stroke="#fef3c7" stroke-width="2.5"/>
+        <line x1="144" y1="180" x2="246" y2="180" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="240,170 262,180 240,190" fill="#fde047" stroke="#fef9c3" stroke-width="1.5"/>
+        <polygon points="154,173 142,180 154,187" fill="#ef4444"/>
+      </g>
+</svg>

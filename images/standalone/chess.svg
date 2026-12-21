@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071411"/><stop offset="65%" stop-color="#12332a"/><stop offset="100%" stop-color="#1d4d3e"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="#ecfdf5" opacity="0.82"><circle cx="58" cy="52" r="2.4"/><circle cx="118" cy="92" r="2"/><circle cx="292" cy="46" r="2.8"/><circle cx="346" cy="104" r="2.4"/><circle cx="84" cy="192" r="2"/><circle cx="320" cy="188" r="2.2"/></g>
+  <rect x="166" y="0" width="68" height="252" fill="url(#beam)" opacity="0.42"/>
+  <rect x="184" y="0" width="32" height="252" fill="#ecfdf5" opacity="0.30"/>
+  <polygon points="0,300 0,248 400,248 400,300" fill="#091915"/>
+  <line x1="0" y1="248" x2="400" y2="248" stroke="#ecfdf5" stroke-opacity="0.16" stroke-width="2"/>
+  <g opacity="0.88">
+        <rect x="176" y="64" width="20" height="20" fill="#ecfdf5"/>
+        <rect x="204" y="64" width="20" height="20" fill="#059669"/>
+        <rect x="176" y="92" width="20" height="20" fill="#059669"/>
+        <rect x="204" y="92" width="20" height="20" fill="#ecfdf5"/>
+      </g>
+  <g>
+        <polygon points="168,182 178,144 200,162 222,144 232,182" fill="#f8fafc" stroke="#a7f3d0" stroke-width="2.5"/>
+        <circle cx="178" cy="138" r="5" fill="#fef08a"/>
+        <circle cx="200" cy="154" r="5" fill="#fef08a"/>
+        <circle cx="222" cy="138" r="5" fill="#fef08a"/>
+        <rect x="168" y="182" width="64" height="10" rx="3" fill="#e2e8f0" stroke="#a7f3d0" stroke-width="2"/>
+        <path d="M174 192 L166 218 H234 L226 192 Z" fill="#f8fafc" stroke="#a7f3d0" stroke-width="2.5"/>
+        <rect x="158" y="216" width="84" height="12" rx="4" fill="#d1fae5" stroke="#a7f3d0" stroke-width="2"/>
+      </g>
+</svg>
